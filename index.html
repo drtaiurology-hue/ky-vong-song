@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kỳ vọng sống 10 năm</title>
-<meta name="claude:search" content="Công cụ cho bác sĩ, tính kỳ vọng sống của người bệnh ung thư tuyến tiền liệt. Bệnh chưa di căn: bảng sống nam Việt Nam và tử vong 5, 10, 15 năm theo PREDICT Prostate. Bệnh di căn xương hoặc di căn xa: trung vị sống còn, ba kịch bản xấu, thường gặp, tốt và câu nói mẫu với người bệnh, cho mHSPC và mCRPC. Biểu mẫu nền sáng cạnh bảng kết quả xanh đậm. Prostate cancer life expectancy, metastatic prognosis calculator.">
+<meta name="claude:search" content="Công cụ cho bác sĩ, tính kỳ vọng sống của người bệnh ung thư tuyến tiền liệt. Bệnh chưa di căn: bảng sống nam Việt Nam và tử vong 5, 10, 15 năm theo PREDICT Prostate. Bệnh di căn xương hoặc di căn xa: trung vị sống còn, ba kịch bản xấu, thường gặp, tốt và câu nói mẫu với người bệnh, cho mHSPC và mCRPC. Khung kết quả xanh lá từ 10 năm, vàng 5–10 năm, đỏ dưới 5 năm. Prostate cancer life expectancy, metastatic prognosis calculator.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,10 +72,13 @@ input[aria-invalid=true]{border:2px solid var(--warn)}
 button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:6px;cursor:pointer;border:1px solid currentColor;background:none;color:inherit}
 .res{background:var(--deep);color:var(--dink);display:grid;gap:30px;align-content:start;--key:#fff;--ink:#fff}
 .res .hint,.res .sub{color:var(--dsoft)}.sub{font-size:15px;margin-top:4px}
-.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:8px}
+.khung{margin-top:16px;padding:12px 20px 16px;border:2px solid var(--dline);border-radius:8px}
+.khung.xanh,.mini.xanh{background:#1a7442;border-color:#1a7442;color:#fff}
+.khung.vang,.mini.vang{background:#f5c31c;border-color:#f5c31c;color:#231b00}
+.khung.do,.mini.do{background:#bd2036;border-color:#bd2036;color:#fff}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .big .num{font-size:clamp(54px,8vw,76px)}.big span{font-size:20px;font-weight:500}
-.verdict{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:6px;background:#fff;color:#0b2f4f;font-weight:700}
-.verdict.low{background:#c22c58;color:#fff}
+.verdict{margin-top:4px;font-size:18px;font-weight:700}
 .ages{position:relative;display:grid;gap:10px;margin-top:18px;padding-top:26px}
 .ages .r{display:grid;grid-template-columns:84px minmax(0,1fr) 68px;gap:10px;align-items:center;font-size:14px;color:var(--dsoft)}
 .ages .on{color:#fff;font-weight:600}.ages .r>:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -113,8 +116,12 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
 .legend.src td{white-space:nowrap}
 .say{margin-top:14px;padding:18px 20px;border-radius:6px;background:#fff;color:#0f2538;font-size:17px;line-height:1.6}
 .mini{position:sticky;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(16px,5vw);background:var(--deep);color:#fff;text-decoration:none;font-weight:600;border-top:2px solid var(--live)}
-.low-band{padding:44px max(16px,5vw) 56px;display:grid;gap:36px;max-width:1240px;margin:auto}
+.low-band{padding:32px max(16px,5vw) 56px;max-width:1240px;margin:auto}
 .low-band p+p,.when p{margin-top:12px}.cols{display:grid;gap:28px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.an{border-top:1px solid var(--line)}.an:last-of-type{border-bottom:1px solid var(--line)}
+.an summary{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 0;cursor:pointer;list-style:none}.an summary::-webkit-details-marker{display:none}
+.an summary::before{content:"";flex:none;width:9px;height:9px;margin:0 4px;border:solid var(--key);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}.an[open] summary::before{transform:rotate(45deg)}
+.an>:not(summary){margin:8px 0 28px}
 .cols h3{margin-bottom:8px}.refs{margin:14px 0 0;padding-left:26px;display:grid;gap:9px;font-size:15px;line-height:1.5}
 .refs a{overflow-wrap:anywhere}
 [hidden]{display:none!important}
@@ -271,8 +278,8 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
     <div>
       <h2>Thời gian sống ước đoán</h2>
       <p class="sub" id="m-sub"></p>
-      <div class="big"><span class="num" id="m-med">–</span><span id="m-u"></span></div>
-      <div class="verdict" id="m-verdict" aria-live="polite"></div>
+      <div class="khung" id="k-m1"><div class="big"><span class="num" id="m-med">–</span><span id="m-u"></span></div>
+      <div class="verdict" id="m-verdict" aria-live="polite"></div></div>
       <div id="m-scen"></div>
     </div>
     <div id="m-say-box"><h2>Cách nói với người bệnh</h2>
@@ -286,8 +293,8 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
   <div>
     <h2>Kỳ vọng sống ước tính</h2>
     <p class="sub">Bảng sống nam Việt Nam 2023 [4], hiệu chỉnh theo sức khỏe</p>
-    <div class="big"><span class="num" id="le">–</span><span id="le-u">năm</span></div>
-    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <div class="khung" id="k-loc"><div class="big"><span class="num" id="le">–</span><span id="le-u">năm</span></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div></div>
     <div class="ages" id="ages"></div>
     <p class="hint" id="s10" style="margin-top:14px"></p>
   </div>
@@ -321,10 +328,10 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
   <div class="act"><button type="button" id="copy">Sao chép tóm tắt</button><button type="button" id="reset">Về ca ví dụ</button><span id="copied" role="status"></span></div>
 </section>
 </main>
-<a class="mini" href="#ket-qua"><span id="mini-a"></span><span id="mini-b"></span></a>
+<a class="mini" id="mini" href="#ket-qua"><span id="mini-a"></span><span id="mini-b"></span></a>
 
 <section class="low-band" id="phuong-phap">
-  <h2>Cách tính và giới hạn</h2>
+  <details class="an" id="cach-tinh"><summary><h2>Cách tính và giới hạn</h2></summary>
   <div class="cols">
     <div><h3>Bảng sống hiệu chỉnh theo sức khỏe</h3>
       <p>Kỳ vọng sống còn lại tính từ tỷ suất tử vong theo từng tuổi của nam Việt Nam năm 2023 [4], rồi nhân 0,5; 1 hoặc 1,5 theo nhóm sức khỏe. NCCN mô tả cách hiệu chỉnh này trên bảng sống Hoa Kỳ; công cụ thay bằng bảng sống Việt Nam.</p>
@@ -336,8 +343,8 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
       <p>Tiên lượng do ung thư chi phối nên không dùng bảng sống hay PREDICT. Công cụ lấy trung vị sống còn của nhóm giống người bệnh, rồi nhân 0,25; 0,5; 2 và 3 để ra kịch bản xấu, khoảng thường gặp và kịch bản tốt. Trong 23 thử nghiệm bệnh kháng cắt tinh hoàn, cách nhân này ước tính đúng ở 72–89% đường cong sống còn, tùy mốc [10]. Khi bác sĩ tự ước đoán trung vị cho 114 người bệnh ung thư tiến xa, 63% sống trong khoảng từ một nửa đến gấp đôi con số đó [11].</p>
       <p>Ở bệnh còn nhạy nội tiết, chưa tìm thấy nghiên cứu kiểm định riêng cho cách nhân này. Số liệu STAMPEDE phù hợp: với ADT đơn thuần, trung vị 46 tháng, khoảng tứ phân vị thật là 25–92 tháng [18], cách nhân cho 23–92 tháng. Mỗi mốc không được dài hơn mốc tương ứng của nam Việt Nam cùng tuổi [4], sau khi hiệu chỉnh theo sức khỏe.</p>
       <p>Các con số đến từ những quần thể khác nhau nên không dùng để so sánh phác đồ với nhau.</p></div>
-  </div>
-  <div><h2>Tài liệu tham khảo</h2>
+  </div></details>
+  <details class="an" id="tai-lieu"><summary><h2>Tài liệu tham khảo</h2></summary>
   <ol class="refs">
     <li>Thurtle DR, Greenberg DC, Lee LS, et al. Individual prognosis at diagnosis in nonmetastatic prostate cancer: development and external validation of the PREDICT Prostate multivariable model. PLoS Med. 2019;16(3):e1002758. <a href="https://doi.org/10.1371/journal.pmed.1002758">doi:10.1371/journal.pmed.1002758</a></li>
     <li>Thurtle D, Bratt O, Stattin P, et al. Comparative performance and external validation of the multivariable PREDICT Prostate tool for non-metastatic prostate cancer: a study in 69,206 men from Prostate Cancer data Base Sweden (PCBaSe). BMC Med. 2020;18:139. <a href="https://doi.org/10.1186/s12916-020-01606-w">doi:10.1186/s12916-020-01606-w</a></li>
@@ -364,7 +371,8 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
     <li>de Wit R, de Bono J, Sternberg CN, et al. Cabazitaxel versus abiraterone or enzalutamide in metastatic prostate cancer. N Engl J Med. 2019;381(26):2506–2518. <a href="https://doi.org/10.1056/NEJMoa1911206">doi:10.1056/NEJMoa1911206</a></li>
     <li>Sartor O, de Bono J, Chi KN, et al. Lutetium-177–PSMA-617 for metastatic castration-resistant prostate cancer. N Engl J Med. 2021;385(12):1091–1103. <a href="https://doi.org/10.1056/NEJMoa2107322">doi:10.1056/NEJMoa2107322</a></li>
     <li>Stone P, Buckle P, Dolan R, et al. Prognostic evaluation in patients with advanced cancer in the last months of life: ESMO Clinical Practice Guideline. ESMO Open. 2023;8(2):101195. <a href="https://doi.org/10.1016/j.esmoop.2023.101195">doi:10.1016/j.esmoop.2023.101195</a></li>
-  </ol></div>
+  </ol></details>
+  <p class="hint" style="margin-top:20px">Công cụ dành cho bác sĩ, không có chứng nhận thiết bị y tế và không phải bản chính thức của PREDICT Prostate.</p>
 </section>
 
 <script id="engine">
@@ -457,7 +465,9 @@ var LE = (() => {
     }
     return r;
   }
-  return {lifeExpectancy, survival, quantile, charlson, predict, m1, CCI, COHORT};
+  // Màu khung kết quả theo số năm đã làm tròn đến 0,1: từ 10 xanh lá, 5 đến dưới 10 vàng, dưới 5 đỏ
+  const band = y => { const t = Math.round(y * 10); return t >= 100 ? 'xanh' : t >= 50 ? 'vang' : 'do'; };
+  return {lifeExpectancy, survival, quantile, charlson, predict, m1, band, CCI, COHORT};
 })();
 </script>
 <script>
@@ -521,6 +531,8 @@ const CSRC = [
   [['VISION, nhóm chỉ điều trị chuẩn', '11,3 tháng', 24], ['CARD, nhóm đổi sang ARPI khác', '11,0 tháng', 23]]];
 const docSrc = n => [[`Nhóm ${n < 2 ? '0–1 yếu tố' : n === 2 ? '2 yếu tố' : 'từ 3 yếu tố'} nguy cơ`, `${vn([25.7, 25.7, 18.7, 12.8][Math.min(n, 3)])} tháng`, 9], ['Trung bình các thử nghiệm docetaxel bước một', '19 tháng', 10]];
 
+const to = (id, y) => { const m = y == null ? '' : ' ' + LE.band(y); $(id).className = 'khung' + m; $('mini').className = 'mini' + m; };
+
 function renderM1(f) {
   const off = f.ecog === 3 && !f.own, r = LE.m1(f), key = `${f.high}${f.timing}${f.tx}`, N = [];
   for (const i of ['m-say-box', 'm-src-box']) $(i).hidden = off;
@@ -528,7 +540,7 @@ function renderM1(f) {
   $('m-sub').textContent = off ? 'ECOG 3–4' : f.own ? 'Trung vị do bác sĩ tự ước đoán' : 'Trung vị của nhóm có đặc điểm giống người bệnh';
   if (off) {
     $('m-med').textContent = '–'; $('m-u').textContent = ''; $('m-scen').innerHTML = '';
-    $('m-verdict').textContent = 'Không có số liệu phù hợp'; $('m-verdict').className = 'verdict low';
+    $('m-verdict').textContent = 'Không có số liệu phù hợp'; to('k-m1');
     $('mini-a').textContent = 'Không có số liệu'; $('mini-b').textContent = 'ECOG 3–4';
     N.push('LATITUDE và đoàn hệ Bệnh viện K chỉ nhận người bệnh ECOG 0–2 [14, 17], nên trung vị của các nghiên cứu này sẽ quá lạc quan ở ECOG 3–4.',
       'Nếu ECOG kém do đau xương, gãy xương hoặc chèn ép tủy chưa xử trí, nên đánh giá lại sau điều trị.',
@@ -537,7 +549,7 @@ function renderM1(f) {
     const y = r.median >= 24, from = r.floor ? ' trở lên' : '';
     $('m-med').textContent = y ? yr(r.median) : Math.round(r.median);
     $('m-u').textContent = y ? `năm${from} (${Math.round(r.median)} tháng)` : `tháng${from}`;
-    $('m-verdict').textContent = `Thường gặp: ${span(r.lower, r.upper)}`; $('m-verdict').className = 'verdict';
+    $('m-verdict').textContent = `Thường gặp: ${span(r.lower, r.upper)}`; to('k-m1', r.median / 12);
     $('mini-a').textContent = `Trung vị ${mo(r.median)}`; $('mini-b').textContent = span(r.lower, r.upper);
     const X = r.best, x = v => 100 * v / X;
     const lx = Math.min(Math.max(x(r.median), 14), 86);
@@ -601,22 +613,22 @@ function render() {
   $('cci-score').textContent = f.cci;
   $('copy').disabled = !!bad;
   if (bad) {
-    $('le').textContent = '–'; $('le-u').textContent = 'năm'; $('verdict').textContent = 'Cần tuổi hợp lệ'; $('verdict').className = 'verdict';
+    $('le').textContent = '–'; $('le-u').textContent = 'năm'; $('verdict').textContent = 'Cần tuổi hợp lệ'; to('k-loc');
     for (const i of ['ages', 's10', 'pred', 'cmp', 'cmp-note', 'notes', 'com-note']) $(i).textContent = '';
     $('pred-off').hidden = true; $('mini-a').textContent = 'Cần tuổi hợp lệ'; $('mini-b').textContent = ''; summary = ''; return;
   }
   if (m1) return renderM1(f);
 
   // 1. Bảng sống
-  const base = LE.lifeExpectancy(f.age), le = base * f.health, ok = Math.round(le * 10) >= 100, s10 = LE.survival(f.age, 10);
+  const base = LE.lifeExpectancy(f.age), le = base * f.health, muc = {xanh: 'Đạt ngưỡng 10 năm', vang: 'Dưới ngưỡng 10 năm', do: 'Dưới 5 năm'}[LE.band(le)], ok = LE.band(le) === 'xanh', s10 = LE.survival(f.age, 10);
   $('le').textContent = vn(le); $('le-u').textContent = `năm, tới khoảng ${Math.round(f.age + le)} tuổi`;
-  $('verdict').textContent = ok ? 'Đạt ngưỡng 10 năm' : 'Dưới ngưỡng 10 năm'; $('verdict').className = 'verdict' + (ok ? '' : ' low');
+  $('verdict').textContent = muc; to('k-loc', le);
   const max = Math.max(base * 1.5, 12);
   $('ages').innerHTML = [['Kém', .5], ['Trung bình', 1], ['Tốt', 1.5]].map(([n, k]) =>
     `<div class="r${k === f.health ? ' on' : ''}"><span>${n}</span><div class="track"><i style="width:${100 * base * k / max}%"></i></div><span>${vn(base * k)} năm</span></div>`).join('')
     + `<div class="ten"><i style="left:${1000 / max}%"></i><b style="left:${1000 / max}%">10 năm</b></div>`;
   $('s10').textContent = `Trong 100 nam giới Việt Nam ${f.age} tuổi, khoảng ${Math.round(100 * s10)} người còn sống sau 10 năm (dân số chung, chưa hiệu chỉnh theo sức khỏe).`;
-  $('mini-a').textContent = `${vn(le)} năm`; $('mini-b').textContent = ok ? 'Đạt ngưỡng 10 năm' : 'Dưới ngưỡng 10 năm';
+  $('mini-a').textContent = `${vn(le)} năm`; $('mini-b').textContent = muc;
 
   // 2. PREDICT
   const can = !f.met && !f.e.psa && !f.e.core, comorbid = f.cci >= 1 && f.adm ? 1 : 0;
