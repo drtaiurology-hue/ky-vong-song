@@ -103,7 +103,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
 .cmp .track i{background:var(--other)}
 .notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:12px}.notes li{padding-top:12px;border-top:1px solid var(--dline)}
 .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.act #copy{background:#fff;color:#0b2f4f;border-color:#fff}
-.seg.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.seg.g2 label:nth-child(3){border-left:0}.seg.g2 label:nth-child(n+3){border-top:1px solid var(--line)}
+.seg.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.seg.g2 label:nth-child(3){border-left:0}.seg.g2 label:nth-child(n+3){border-top:1px solid var(--line)}.seg.g2 label:nth-child(5){grid-column:1/-1;border-left:0}
 .seg.col{display:grid}.seg.col label{justify-items:start;text-align:left;padding:8px 14px}.seg.col label+label{border-left:0;border-top:1px solid var(--line)}
 .sub-f{display:grid;gap:18px}
 .res>div[id^=res-]{display:grid;gap:30px}
@@ -128,6 +128,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
 @media(max-width:480px){.cci{columns:1}}
 @media(min-width:960px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.form,.res{padding:40px 44px}.form{padding-left:max(32px,calc(50vw - 620px))}.res{padding-right:max(32px,calc(50vw - 620px))}.mini{display:none}}
 .cai{margin-top:18px;padding:14px 16px;border:1px solid var(--key);border-radius:6px;font-size:15px}
+.ban-moi{position:fixed;z-index:9;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:8px;background:#0b2f4f;color:#fff;border:1px solid #5d86a8;font-weight:600}.ban-moi[hidden]{display:none}.ban-moi button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#fff;color:#0b2f4f;font:inherit}
 /* iPhone: tai thỏ, thanh home, xoay ngang */
 .form{padding-top:calc(32px + env(safe-area-inset-top))}
 .form,.res,.mini,.low-band{padding-left:max(16px,5vw,env(safe-area-inset-left));padding-right:max(16px,5vw,env(safe-area-inset-right))}
@@ -194,9 +195,10 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
           <label><input type="radio" name="tx" id="tx-1" value="1"><span>ADT + docetaxel</span></label>
           <label><input type="radio" name="tx" id="tx-2" value="2" checked><span>ADT + ARPI</span></label>
           <label><input type="radio" name="tx" id="tx-3" value="3"><span>ADT + docetaxel + ARPI</span></label>
+          <label><input type="radio" name="tx" id="tx-4" value="4"><span>Không điều trị</span></label>
         </div>
         <p class="hint">ARPI: abiraterone, enzalutamide, apalutamide, darolutamide, rezvilutamide.</p></div>
-      <div class="f"><div class="lab" id="pl">PSA sau khoảng 7 tháng ADT (ng/mL)</div>
+      <div class="f" id="f-psa7"><div class="lab" id="pl">PSA sau khoảng 7 tháng ADT (ng/mL)</div>
         <div class="seg" role="radiogroup" aria-labelledby="pl">
           <label><input type="radio" name="psa7" id="psa7-0" value="0" checked><span>Chưa có</span></label>
           <label><input type="radio" name="psa7" id="psa7-1" value="1"><span>≤ 0,2</span></label>
@@ -214,6 +216,8 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
           <label><input type="radio" name="line" id="line-3" value="3"><span>Đã dùng docetaxel, chưa dùng ARPI</span></label>
           <label><input type="radio" name="line" id="line-4" value="4"><span>Đã dùng cả hai, còn thuốc đặc hiệu để điều trị tiếp</span></label>
           <label><input type="radio" name="line" id="line-5" value="5"><span>Đã dùng cả hai, không còn thuốc đặc hiệu</span></label>
+          <label><input type="radio" name="line" id="line-7" value="7"><span>Không điều trị tiếp, chưa dùng đủ ARPI và docetaxel</span></label>
+          <label><input type="radio" name="line" id="line-8" value="8"><span>Không điều trị tiếp, đã dùng cả ARPI và docetaxel</span></label>
         </div></div>
       <div class="f" id="f-risk" hidden><div class="lab" id="rl">Yếu tố nguy cơ khi bắt đầu docetaxel [9]</div>
         <div class="cci" id="risk" role="group" aria-labelledby="rl">
@@ -224,7 +228,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
           <label><input type="checkbox" id="rk-estr"><span>Đã dùng estramustine</span></label>
         </div></div>
     </div>
-    <div class="f"><label for="own">Trung vị do bác sĩ tự ước đoán (tháng)</label>
+    <div class="f" id="f-own"><label for="own">Trung vị do bác sĩ tự ước đoán (tháng)</label>
       <input type="number" id="own" min="1" max="240" step="1" inputmode="numeric" placeholder="Tùy chọn" aria-describedby="own-err"><p class="err" id="own-err" role="alert"></p>
       <p class="hint">Nhập khi người bệnh khác rõ so với nhóm trong nghiên cứu. Số này sẽ thay số công bố.</p></div>
   </fieldset>
@@ -277,7 +281,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
 
 <section class="res" id="ket-qua" aria-label="Kết quả">
   <div id="res-m1" hidden>
-    <div>
+    <div id="m-main">
       <h2>Thời gian sống ước đoán</h2>
       <p class="sub" id="m-sub"></p>
       <div class="khung" id="k-m1"><div class="big"><span class="num" id="m-med">–</span><span id="m-u"></span></div>
@@ -346,7 +350,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
   <div><h2>Diễn giải</h2><ul class="notes" id="notes"></ul></div>
 
   <div class="when"><h2>Khi nào không nên dùng</h2>
-      <p id="when-m1" hidden>Không dùng số trung vị này cho ECOG 3–4, ung thư thần kinh nội tiết hoặc tế bào nhỏ. STAMPEDE xác định di căn bằng CT và xạ hình xương [18]; người bệnh có di căn chỉ thấy trên PSMA PET chưa có số liệu ở đây.</p>
+      <p id="when-m1" hidden>Số trung vị khi điều trị không dùng được cho ECOG 3–4. Ung thư thần kinh nội tiết và tế bào nhỏ không tính được ở đây. STAMPEDE xác định di căn bằng CT và xạ hình xương [18]; người bệnh có di căn chỉ thấy trên PSMA PET chưa có số liệu ở đây.</p>
       <p id="when-loc">PREDICT không áp dụng cho bệnh đã di căn, đã bắt đầu điều trị, hoặc ngoài khoảng 35–95 tuổi và PSA 0–100 ng/mL. Khi sinh thiết có thành phần dạng sàng (cribriform) hoặc ung thư trong ống đáng kể, nhóm tác giả khuyên thận trọng hoặc không dùng kết quả [3].</p>
       <p>Kết quả là ước tính cho một nhóm người giống nhau về các yếu tố đã nhập. Quyết định điều trị vẫn dựa trên thăm khám, đánh giá lão khoa và nguyện vọng của người bệnh.</p></div>
 
@@ -566,10 +570,13 @@ var LE = (() => {
     const top = Math.min(m1(o).median, 12 * withCancer(o.age, o.health, N1_H));
     return {lo: Math.min(lo, top), hi: Math.min(hi, top), capped: hi > top, both};
   }
+  // Ô “Không điều trị” của biểu mẫu: tx 4 khi còn nhạy nội tiết; line 7, 8 khi kháng cắt tinh hoàn (8: đã dùng cả ARPI và docetaxel).
+  // Khi đó bỏ PSA sau 7 tháng ADT và số tự ước đoán; số để so sánh là của ADT + ARPI
+  const choice = o => !(o.cr ? o.line >= 7 : o.tx === 4) ? {...o, none: false} : {...o, none: true, tx: 2, psa7: 0, own: 0, line: {7: 0, 8: 5}[o.line] ?? o.line};
   // Màu khung kết quả theo số năm đã làm tròn đến 0,1: từ 10 xanh lá, 5 đến dưới 10 vàng, dưới 5 đỏ
   const tenth = y => Math.round(y * 10 + 1e-9) / 10;     // 1e-9: 41,4/12 là 3,45 nhưng máy lưu 3,4499…
   const band = y => { const t = tenth(y); return t >= 10 ? 'xanh' : t >= 5 ? 'vang' : 'do'; };
-  return {lifeExpectancy, survival, quantile, charlson, pcci, predict, m1, m1none, hazard, withCancer, N1_H, HS, RATIO, psaMed, tenth, band, CCI, PCCI_LE};
+  return {lifeExpectancy, survival, quantile, charlson, pcci, predict, m1, m1none, choice, hazard, withCancer, N1_H, HS, RATIO, psaMed, tenth, band, CCI, PCCI_LE};
 })();
 </script>
 <script>
@@ -595,9 +602,9 @@ function read() {
   if (hasT !== hasP) e.core = 'Nhập đủ cả hai số mẫu, hoặc bỏ trống cả hai.';
   else if (hasT && !(Number.isInteger(taken) && Number.isInteger(positive) && positive >= 1 && taken <= 100 && positive <= taken)) e.core = 'Số mẫu dương tính phải từ 1 và không vượt số mẫu sinh thiết (tối đa 100).';
   const ids = [...document.querySelectorAll('#cci input:checked')].map(i => i.value), cci = LE.charlson(ids), pc = LE.pcci(e.age ? 60 : age, ids); // tuổi chưa hợp lệ thì chỉ dùng điểm bệnh kèm
-  return {e, age, psa, taken: hasT ? taken : 0, positive: hasP ? positive : 0, met, cci, pc, ids, adm: pick('adm'), health: pick('health'), t: pick('t'), gg: pick('gg'), brca: pick('brca'), yr: pick('yr'),
+  return LE.choice({e, age, psa, taken: hasT ? taken : 0, positive: hasP ? positive : 0, met, cci, pc, ids, adm: pick('adm'), health: pick('health'), t: pick('t'), gg: pick('gg'), brca: pick('brca'), yr: pick('yr'),
     ecog: pick('ecog'), cr: pick('cr'), timing: pick('timing'), high: pick('high'), tx: pick('tx'), psa7: pick('psa7'), line: pick('line'),
-    risk: document.querySelectorAll('#risk input:checked').length, own: e.own ? 0 : $('own').valueAsNumber || 0};
+    risk: document.querySelectorAll('#risk input:checked').length, own: e.own ? 0 : $('own').valueAsNumber || 0});
 }
 
 function track(w, text) { // nhãn nằm trong thanh khi thanh dài
@@ -645,7 +652,7 @@ function renderM1none(f, r, off) { // trả về dòng tóm tắt
   const so = y ? (one ? yr(hi) : `${yr(lo)}–${yr(hi)}`) : one ? `${thang(hi)}` : `${thang(lo)}–${thang(hi)}`, dv = y ? 'năm' : 'tháng';
   $('mu-sub').textContent = f.cr ? 'Ngừng thuốc điều trị ung thư, chỉ chăm sóc giảm nhẹ' : 'Không dùng ADT và các thuốc điều trị ung thư khác';
   $('mu-med').textContent = so; $('mu-u').textContent = y ? `năm (${one ? thang(hi) : `${thang(lo)}–${thang(hi)}`} tháng)` : 'tháng'; mau('k-mu', hi / 12);
-  $('mu-verdict').textContent = off ? 'Với ECOG 3–4, thời gian sống thường ngắn hơn số này' : `Trung vị. Khi điều trị: ${mo(r.median)}${r.floor ? ' trở lên' : ''}`;
+  $('mu-verdict').textContent = off ? 'Với ECOG 3–4, thời gian sống thường ngắn hơn số này' : f.none && f.cr ? 'Trung vị của nhóm giống người bệnh' : `Trung vị. ${f.none ? 'Nếu dùng ADT + ARPI' : 'Khi điều trị'}: ${mo(r.median)}${r.floor ? ' trở lên' : ''}`;
   $('mu-say').hidden = off;
   $('mu-say').textContent = `“Nếu không điều trị, khoảng một nửa số người bệnh giống bác sống được hơn ${one ? talk(hi) : y ? `${talk(lo)} đến ${talk(hi)}` : `${thang(lo)} đến ${talk(hi)}`}, nửa còn lại ngắn hơn. Dù bác chọn thế nào, tôi vẫn chữa đau và các triệu chứng khác cho bác. Bác có thể đổi ý bất cứ lúc nào.”`;
   const D = 'Mức dưới', T = 'Mức trên', S = 'Số đang dùng', fin = ['Pirkanmaa, Phần Lan 2014–2022, M1 không điều trị, mọi ECOG', '6,9 tháng', 40], old = ['Nhóm chứng trước thời nội tiết, 231 người bệnh M1, 6% sống 5 năm', '≈ 15 tháng', 39],
@@ -663,17 +670,22 @@ function renderM1none(f, r, off) { // trả về dòng tóm tắt
     'Khi M1 có triệu chứng, EAU 2026 khuyến cáo mạnh dùng ADT ngay để giảm triệu chứng và phòng biến chứng [9].');
   if (u.capped) N.push('Đã rút ngắn để không vượt số khi điều trị, tuổi thọ của nam Việt Nam cùng tuổi [4], hoặc kỳ vọng sống của người bệnh N1 không điều trị [46].');
   $('mu-note').innerHTML = doan(N);
+  if (f.none) { $('mini').className = 'mini ' + LE.band(hi / 12); $('mini-a').textContent = 'Không điều trị'; $('mini-b').textContent = `Trung vị ${so} ${dv}`; }
   return `Nếu không điều trị: trung vị khoảng ${so} ${dv}${off ? ', ECOG 3–4 thường ngắn hơn' : ''}`;
 }
 const to = (id, y) => { const m = y == null ? '' : ' ' + LE.band(y); $(id).className = 'khung' + m; $('mini').className = 'mini' + m; };
 
 function renderM1(f) {
   const off = f.ecog === 3 && !f.own, r = LE.m1(f), key = `${f.high}${f.timing}${f.tx}`, N = [];
-  for (const i of ['m-say-box', 'm-src-box']) $(i).hidden = off;
-  const none = renderM1none(f, r, off);
+  for (const i of ['m-say-box', 'm-src-box']) $(i).hidden = off || f.none;
+  $('m-main').hidden = f.none;
   const state = f.cr ? 'kháng cắt tinh hoàn (mCRPC)' : 'còn nhạy nội tiết (mHSPC)';
   $('m-sub').textContent = off ? 'ECOG 3–4' : f.own ? 'Trung vị do bác sĩ tự ước đoán' : 'Trung vị của nhóm có đặc điểm giống người bệnh';
-  if (off) {
+  if (f.none) {
+    N.push('Người bệnh vẫn cần được chăm sóc giảm nhẹ. Khi đau do di căn xương, xạ trị ngoài có hiệu quả cao, kể cả khi chỉ chiếu một lần [9].');
+    N.push(f.cr ? 'Để so với khi điều trị tiếp, chọn bước điều trị tương ứng trong biểu mẫu.' : 'Nếu người bệnh đổi ý: EAU 2026 khuyến cáo mạnh phối hợp ADT với abiraterone, apalutamide, enzalutamide hoặc rezvilutamide cho người bệnh M1 đủ sức dùng [9].');
+    if (f.ecog === 3) N.push('Khi tiên lượng còn vài tuần đến vài tháng, ESMO gợi ý dùng thang đã kiểm định: PaP, PiPS-B hoặc FPN [25].');
+  } else if (off) {
     $('m-med').textContent = '–'; $('m-u').textContent = ''; $('m-scen').innerHTML = '';
     $('m-verdict').textContent = 'Không có số liệu phù hợp'; to('k-m1');
     $('mini-a').textContent = 'Không có số liệu'; $('mini-b').textContent = 'ECOG 3–4';
@@ -739,10 +751,11 @@ function renderM1(f) {
     if (r.capped) N.push('Mốc dài đã được rút ngắn để không vượt nam Việt Nam cùng tuổi, cùng nhóm sức khỏe [4]. Đây là giới hạn trên, thời gian sống thật thường ngắn hơn.');
   }
   $('notes').innerHTML = N.map(x => `<li>${x}</li>`).join('');
-  const L = f.cr ? ['bước một, ARPI đơn thuần', 'đã tiến triển sau một ARPI, chưa hóa trị', `bắt đầu docetaxel, ${f.risk} yếu tố nguy cơ`, 'đã dùng docetaxel, chưa dùng ARPI', 'đã dùng ARPI và docetaxel, còn thuốc đặc hiệu', 'đã dùng ARPI và docetaxel, không còn thuốc đặc hiệu', 'bước một, ARPI cùng thuốc ức chế PARP hoặc radium-223'][f.line]
-    : `${f.timing ? 'di căn sau điều trị tại chỗ' : 'di căn ngay lúc chẩn đoán'}; thể tích ${f.high ? 'cao' : 'thấp'}; ${['ADT đơn thuần', 'ADT + docetaxel', 'ADT + ARPI', 'ADT + docetaxel + ARPI'][f.tx]}${f.psa7 ? `; PSA sau 7 tháng ${['', '≤ 0,2', '> 0,2 đến 4', '> 4'][f.psa7]} ng/mL` : ''}`;
+  const none = renderM1none(f, r, off);
+  const L = f.none && f.cr ? `không điều trị tiếp, ${f.line === 5 ? 'đã dùng cả' : 'chưa dùng đủ'} ARPI và docetaxel` : f.cr ? ['bước một, ARPI đơn thuần', 'đã tiến triển sau một ARPI, chưa hóa trị', `bắt đầu docetaxel, ${f.risk} yếu tố nguy cơ`, 'đã dùng docetaxel, chưa dùng ARPI', 'đã dùng ARPI và docetaxel, còn thuốc đặc hiệu', 'đã dùng ARPI và docetaxel, không còn thuốc đặc hiệu', 'bước một, ARPI cùng thuốc ức chế PARP hoặc radium-223'][f.line]
+    : `${f.timing ? 'di căn sau điều trị tại chỗ' : 'di căn ngay lúc chẩn đoán'}; thể tích ${f.high ? 'cao' : 'thấp'}; ${f.none ? 'không điều trị' : ['ADT đơn thuần', 'ADT + docetaxel', 'ADT + ARPI', 'ADT + docetaxel + ARPI'][f.tx]}${f.psa7 ? `; PSA sau 7 tháng ${['', '≤ 0,2', '> 0,2 đến 4', '> 4'][f.psa7]} ng/mL` : ''}`;
   summary = ['Ước đoán thời gian sống, ung thư tuyến tiền liệt di căn xa (M1)', `Tuổi ${f.age}; ECOG ${['0–1', '', '2', '3–4'][f.ecog]}; ${state}`, L[0].toUpperCase() + L.slice(1),
-    ...(off ? ['Không ước đoán từ số liệu thử nghiệm vì ECOG 3–4'] : [`Trung vị ${mo(r.median)}${r.floor ? ' trở lên' : ''}${f.own ? ' (bác sĩ tự ước đoán)' : ''}`,
+    ...(f.none ? [] : off ? ['Không ước đoán từ số liệu thử nghiệm vì ECOG 3–4'] : [`Trung vị ${mo(r.median)}${r.floor ? ' trở lên' : ''}${f.own ? ' (bác sĩ tự ước đoán)' : ''}`,
       `Trong 100 người giống như vậy: khoảng 10 người sống không quá ${mo(r.worst)}; khoảng 50 người sống ${span(r.lower, r.upper)}; khoảng 10 người sống từ ${mo(r.best)} trở lên`]),
     none,
     'Ước đoán cho một nhóm, không phải cho riêng người bệnh này.'].join('\n');
@@ -750,7 +763,7 @@ function renderM1(f) {
 
 function render() {
   const f = read(), m1 = f.met === 2, bad = f.e.age;
-  for (const [i, h] of [['fs-m1', !m1], ['fs-cci', m1], ['fs-tumor', m1], ['f-hs', f.cr], ['f-cr', !f.cr], ['f-risk', f.line !== 2], ['res-m1', !m1 || bad], ['res-loc', m1 && !bad], ['when-m1', !m1], ['when-loc', m1]]) $(i).hidden = !!h;
+  for (const [i, h] of [['fs-m1', !m1], ['fs-cci', m1], ['fs-tumor', m1], ['f-hs', f.cr], ['f-cr', !f.cr], ['f-risk', f.line !== 2], ['f-psa7', f.none], ['f-own', f.none], ['res-m1', !m1 || bad], ['res-loc', m1 && !bad], ['when-m1', !m1], ['when-loc', m1]]) $(i).hidden = !!h;
   $('age-l').textContent = m1 ? 'Tuổi hiện tại' : 'Tuổi lúc chẩn đoán';
   $('own-err').textContent = f.e.own; $('own').setAttribute('aria-invalid', !!f.e.own);
   $('age-err').textContent = f.e.age; $('psa-err').textContent = f.e.psa; $('core-err').textContent = f.e.core;
@@ -864,8 +877,20 @@ render();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<div class="ban-moi" id="ban-moi" hidden role="status"><span>Đã có bản mới</span><button type="button" id="tai-lai">Tải lại</button></div>
 <script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // Ứng dụng đã cài thường được mở lại từ bộ nhớ: mỗi lần quay lại thì hỏi bản mới, có bản mới thì báo, không tự tải lại khi đang nhập
+  const sw = navigator.serviceWorker, hoi = sw.register('sw.js').catch(() => {});
+  // kho lưu chỉ giữ bản mới nhất: không còn số hiệu của trang này nghĩa là trang đang mở đã cũ
+  sw.addEventListener('controllerchange', () => {
+    const moi = sw.controller, xem = () => { if (moi && moi.state === 'activated') caches.keys().then(ks => { document.getElementById('ban-moi').hidden = ks.includes('ky-vong-song-fdb3d2e3078b'); }); };
+    if (moi) moi.addEventListener('statechange', xem); // kho cũ chỉ xóa xong khi bản mới đã kích hoạt
+    xem();
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) hoi.then(r => r && r.update()).catch(() => {}); });
+  document.getElementById('tai-lai').addEventListener('click', () => location.reload());
+}
 { // chỉ mời cài khi đang mở bằng trình duyệt trên iPhone, iPad
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   document.getElementById('cai').hidden = !ios || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
