@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kỳ vọng sống 10 năm</title>
-<meta name="claude:search" content="Công cụ cho bác sĩ, tính kỳ vọng sống của người bệnh ung thư tuyến tiền liệt. Bệnh chưa di căn: bảng sống nam Việt Nam, thang PCCI và tử vong 5, 10, 15 năm theo PREDICT Prostate. Bệnh di căn xương hoặc di căn xa: trung vị sống còn, ba kịch bản xấu, thường gặp, tốt và câu nói mẫu với người bệnh, cho mHSPC và mCRPC. Khung kết quả xanh lá từ 10 năm, vàng 5–10 năm, đỏ dưới 5 năm. Prostate cancer life expectancy, metastatic prognosis calculator.">
+<meta name="claude:search" content="Công cụ cho bác sĩ, tính kỳ vọng sống của người bệnh ung thư tuyến tiền liệt. Bệnh chưa di căn: bảng sống nam Việt Nam, thang PCCI và tử vong 5, 10, 15 năm theo PREDICT Prostate. Bệnh di căn xương hoặc di căn xa: trung vị sống còn, ba kịch bản xấu, thường gặp, tốt và câu nói mẫu với người bệnh, cho mHSPC và mCRPC. Mọi giai đoạn đều có mục nếu không điều trị. Khung kết quả xanh lá từ 10 năm, vàng 5–10 năm, đỏ dưới 5 năm. Prostate cancer life expectancy, metastatic prognosis calculator.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -225,7 +225,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
         </div></div>
     </div>
     <div class="f"><label for="own">Trung vị do bác sĩ tự ước đoán (tháng)</label>
-      <input type="number" id="own" min="1" max="240" step="1" inputmode="numeric" placeholder="Có thể bỏ trống" aria-describedby="own-err"><p class="err" id="own-err" role="alert"></p>
+      <input type="number" id="own" min="1" max="240" step="1" inputmode="numeric" placeholder="Tùy chọn" aria-describedby="own-err"><p class="err" id="own-err" role="alert"></p>
       <p class="hint">Nhập khi người bệnh khác rõ so với nhóm trong nghiên cứu. Số này sẽ thay số công bố.</p></div>
   </fieldset>
 
@@ -262,8 +262,8 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
         <label><input type="radio" name="gg" id="gg-5" value="5"><span>5<small>9–10</small></span></label>
       </div></div>
     <div class="pair">
-      <div class="f"><label for="taken">Số mẫu sinh thiết</label><input type="number" id="taken" min="1" max="100" step="1" inputmode="numeric" placeholder="Có thể bỏ trống"></div>
-      <div class="f"><label for="positive">Số mẫu dương tính</label><input type="number" id="positive" min="1" max="100" step="1" inputmode="numeric" placeholder="Có thể bỏ trống"></div>
+      <div class="f"><label for="taken">Số mẫu sinh thiết</label><input type="number" id="taken" min="1" max="100" step="1" inputmode="numeric" placeholder="Tùy chọn"></div>
+      <div class="f"><label for="positive">Số mẫu dương tính</label><input type="number" id="positive" min="1" max="100" step="1" inputmode="numeric" placeholder="Tùy chọn"></div>
     </div>
     <p class="err" id="core-err" role="alert"></p>
     <p class="hint" style="margin-top:-10px">Các mẫu lấy từ cùng một đích trên MRI tính là 1 mẫu [3].</p>
@@ -284,6 +284,13 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
       <div class="verdict" id="m-verdict" aria-live="polite"></div></div>
       <div id="m-scen"></div>
     </div>
+    <div id="m-kdt"><h2>Nếu không điều trị</h2>
+      <p class="sub" id="mu-sub"></p>
+      <div class="khung" id="k-mu"><div class="big"><span class="num" id="mu-med">–</span><span id="mu-u"></span></div>
+      <div class="verdict" id="mu-verdict"></div></div>
+      <p class="say" id="mu-say" style="margin-top:14px"></p>
+      <table class="legend src"><thead><tr><th scope="col">Nguồn</th><th scope="col">Trung vị</th></tr></thead><tbody id="mu-src"></tbody></table>
+      <div id="mu-note"></div></div>
     <div id="m-say-box"><h2>Cách nói với người bệnh</h2>
       <p class="say" id="m-say"></p>
       <p class="hint" style="margin-top:12px">Nên hỏi trước người bệnh muốn biết đến mức nào. Trong khảo sát 505 người từng trải qua ung thư, 88% muốn nghe đủ ba kịch bản, 5% chỉ muốn một con số trung vị [12].</p></div>
@@ -299,6 +306,15 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
     <div class="verdict" id="verdict" aria-live="polite"></div></div>
     <div class="ages" id="ages"></div>
     <p class="hint" id="s10" style="margin-top:14px"></p>
+  </div>
+
+  <div>
+    <h2>Nếu không điều trị</h2>
+    <p class="sub" id="u-sub"></p>
+    <div class="khung" id="k-u"><div class="big"><span class="num" id="u-le">–</span><span id="u-u">năm</span></div>
+    <div class="verdict" id="u-verdict"></div></div>
+    <table class="legend" id="u-tb"><thead><tr><th scope="col">Cùng tuổi, cùng nhóm sức khỏe</th><th scope="col">Kỳ vọng sống</th></tr></thead><tbody id="u-t"></tbody></table>
+    <div id="u-note"></div>
   </div>
 
   <div>
@@ -355,6 +371,9 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
       <p>Tiên lượng do ung thư chi phối nên không dùng bảng sống hay PREDICT. Công cụ lấy trung vị sống còn của nhóm giống người bệnh, rồi nhân 0,25; 0,5; 2 và 3 để ra kịch bản xấu, khoảng thường gặp và kịch bản tốt. Trong 23 thử nghiệm bệnh kháng cắt tinh hoàn, cách nhân này ước tính đúng ở 72–89% đường cong sống còn, tùy mốc [10]. Khi bác sĩ tự ước đoán trung vị cho 114 người bệnh ung thư tiến xa, 63% sống trong khoảng từ một nửa đến gấp đôi con số đó [11].</p>
       <p>Ở bệnh còn nhạy nội tiết, chưa tìm thấy nghiên cứu kiểm định riêng cho cách nhân này. Số liệu STAMPEDE phù hợp: với ADT đơn thuần, trung vị 46 tháng, khoảng tứ phân vị thật là 25–92 tháng [18], cách nhân cho 23–92 tháng. Trong CHAARTED, thể tích cao, di căn ngay lúc chẩn đoán, ADT + docetaxel, 19% người bệnh còn sống sau 10 năm [27]; cách nhân dự đoán khoảng 20%. Mỗi mốc không được dài hơn mốc tương ứng của nam Việt Nam cùng tuổi [4], sau khi hiệu chỉnh theo sức khỏe.</p>
       <p>Các con số đến từ những quần thể khác nhau nên không dùng để so sánh phác đồ với nhau.</p></div>
+    <div><h3>Khi không điều trị</h3>
+      <p>Chưa di căn xa: kỳ vọng sống là diện tích dưới đường sống còn, bằng bảng sống Việt Nam đã hiệu chỉnh theo sức khỏe [4] nhân với xác suất chưa tử vong do ung thư. Với N0 M0, xác suất này lấy từ nhóm bảo tồn của PREDICT [1, 3]; với N1, lấy từ nhóm hoãn ADT của EORTC 30846 [46]. Sau năm thứ 15, công cụ giữ nguyên nguy cơ hằng năm, vì trong 767 người bệnh ở Connecticut nguy cơ này không thay đổi có ý nghĩa sau mốc 15 năm [48].</p>
+      <p>Đã di căn xa: số liệu rất ít. Bảng gốc là của Nesbit và Baum (JAMA 1950), công cụ đọc qua bài trích lại năm 1954 [39]. Khoảng hiển thị là khoảng của trung vị, không phải khoảng thời gian sống của từng người.</p></div>
   </div></details>
   <details class="an" id="tai-lieu"><summary><h2>Tài liệu tham khảo</h2></summary>
   <ol class="refs">
@@ -388,7 +407,7 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
     <li>Armstrong AJ, Petrylak DP, Shore ND, et al. ARCHES 5-year survival with enzalutamide plus androgen-deprivation therapy in metastatic hormone-sensitive prostate cancer patients. Eur Urol. 2026;89(5):396–403. <a href="https://doi.org/10.1016/j.eururo.2025.12.021">doi:10.1016/j.eururo.2025.12.021</a></li>
     <li>Zhang AY, Thomas H, Begbie S, et al. Eight-year outcomes of testosterone suppression plus enzalutamide or a nonsteroidal antiandrogen for metastatic hormone-sensitive prostate cancer (ENZAMET; ANZUP 1304). Ann Oncol. 2026;37(11):1537–1548. <a href="https://doi.org/10.1016/j.annonc.2026.07.412">doi:10.1016/j.annonc.2026.07.412</a></li>
     <li>Fizazi K, Clarke NW, De Santis M, et al. Capivasertib plus abiraterone in PTEN-deficient de novo metastatic hormone-sensitive prostate cancer: updated survival analysis from CAPItello-281. Ann Oncol. 2027;38(1):100–108. <a href="https://doi.org/10.1016/j.annonc.2026.10.097">doi:10.1016/j.annonc.2026.10.097</a></li>
-    <li>Fisher DJ, Rydzewska LH, Godolphin PJ, et al. Identifying which patients with metastatic hormone-sensitive prostate cancer benefit most from androgen receptor pathway inhibitors (STOPCAP): a systematic review and meta-analysis of individual participant data. Lancet. Đăng trực tuyến 26/11/2026. <a href="https://doi.org/10.1016/S0140-6736(26)01483-2">doi:10.1016/S0140-6736(26)01483-2</a></li>
+    <li>Fisher DJ, Rydzewska LH, Godolphin PJ, et al. Identifying which patients with metastatic hormone-sensitive prostate cancer benefit most from androgen receptor pathway inhibitors (STOPCAP): a systematic review and meta-analysis of individual participant data. Lancet. 2027;409(10574):41–53. <a href="https://doi.org/10.1016/S0140-6736(26)01483-2">doi:10.1016/S0140-6736(26)01483-2</a></li>
     <li>Fizazi K, Foulon S, Carles J, et al. Abiraterone plus prednisone added to androgen deprivation therapy and docetaxel in de novo metastatic castration-sensitive prostate cancer (PEACE-1): a multicentre, open-label, randomised, phase 3 study with a 2 × 2 factorial design. Lancet. 2022;399(10336):1695–1707. <a href="https://doi.org/10.1016/S0140-6736(22)00367-1">doi:10.1016/S0140-6736(22)00367-1</a></li>
     <li>Oing C, Bristow RG. Systemic treatment of metastatic hormone-sensitive prostate cancer—upfront triplet versus doublet combination therapy. ESMO Open. 2023;8(2):101194 (trung vị của PEACE-1 theo thể tích di căn). <a href="https://doi.org/10.1016/j.esmoop.2023.101194">doi:10.1016/j.esmoop.2023.101194</a></li>
     <li>Fizazi K, Chi KN, Shore ND, et al. Final overall survival and safety analyses of the phase III PSMAfore trial of [¹⁷⁷Lu]Lu-PSMA-617 versus change of androgen receptor pathway inhibitor in taxane-naive patients with metastatic castration-resistant prostate cancer. Ann Oncol. 2025;36(11):1319–1330. <a href="https://doi.org/10.1016/j.annonc.2025.07.003">doi:10.1016/j.annonc.2025.07.003</a></li>
@@ -396,8 +415,19 @@ button{font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;paddi
     <li>Saad F, Clarke NW, Oya M, et al. Olaparib plus abiraterone versus placebo plus abiraterone in metastatic castration-resistant prostate cancer (PROpel): final prespecified overall survival results of a randomised, double-blind, phase 3 trial. Lancet Oncol. 2023;24(10):1094–1108. <a href="https://doi.org/10.1016/S1470-2045(23)00382-0">doi:10.1016/S1470-2045(23)00382-0</a></li>
     <li>Gillessen S, Gallardo E, Choudhury A, et al. Final overall survival results from EORTC 1333/PEACE-3 trial of enzalutamide plus radium-223 in metastatic castration-resistant prostate cancer. Ann Oncol. 2026;37(5):736–742. <a href="https://doi.org/10.1016/j.annonc.2026.02.009">doi:10.1016/j.annonc.2026.02.009</a></li>
     <li>Barata PC, Green L, Kim C, Hwang Y. Survival outcomes of cabazitaxel or subsequent androgen receptor pathway inhibitor (ARPI) in post-docetaxel/ARPI metastatic castration-resistant prostate cancer. Clin Genitourin Cancer. 2026;24(4):102529. <a href="https://doi.org/10.1016/j.clgc.2026.102529">doi:10.1016/j.clgc.2026.102529</a></li>
+    <li>Macgregor TN. The sex hormones and their impact on medical and surgical practice. Edinb Med J. 1954;61(4):T13–T30 (trích bảng sống còn 5 năm của Nesbit và Baum, JAMA 1950;143:1317–1320). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5289799/">PMC5289799</a></li>
+    <li>Moisander M, Hölsä O, Teittinen K, et al. Characteristics, treatment patterns, and outcomes of patients with metastatic prostate cancer during 2014–2022 in Pirkanmaa, Finland: an observational study. Ther Adv Urol. 2026;18:17562872261451289. <a href="https://doi.org/10.1177/17562872261451289">doi:10.1177/17562872261451289</a></li>
+    <li>Kirby M, Hirst C, Crawford ED. Characterising the castration-resistant prostate cancer population: a systematic review. Int J Clin Pract. 2011;65(11):1180–1192. <a href="https://doi.org/10.1111/j.1742-1241.2011.02799.x">doi:10.1111/j.1742-1241.2011.02799.x</a></li>
+    <li>Qubtia M, Ali A, Riaz S, et al. Real-world data on the outcomes of upfront docetaxel in hormone-sensitive metastatic prostate cancer. Oncol Lett. 2025;29(6):300. <a href="https://doi.org/10.3892/ol.2025.15046">doi:10.3892/ol.2025.15046</a></li>
+    <li>Notohardjo JCL, Kuppen MCP, Westgeest HM, et al. Third-line life-prolonging drug treatment in a real-world metastatic castration-resistant prostate cancer population: results from the Dutch Castration-resistant Prostate Cancer Registry (CAPRI). Eur Urol Focus. 2021;7(4):788–796. <a href="https://doi.org/10.1016/j.euf.2020.03.009">doi:10.1016/j.euf.2020.03.009</a></li>
+    <li>Medical Research Council Prostate Cancer Working Party Investigators Group. Immediate versus deferred treatment for advanced prostatic cancer: initial results of the Medical Research Council Trial. Br J Urol. 1997;79(2):235–246. <a href="https://doi.org/10.1046/j.1464-410x.1997.d01-6840.x">doi:10.1046/j.1464-410x.1997.d01-6840.x</a></li>
+    <li>Kunath F, Jensen K, Pinart M, et al. Early versus deferred standard androgen suppression therapy for advanced hormone-sensitive prostate cancer. Cochrane Database Syst Rev. 2019;6:CD003506. <a href="https://doi.org/10.1002/14651858.CD003506.pub2">doi:10.1002/14651858.CD003506.pub2</a></li>
+    <li>Schröder FH, Kurth KH, Fosså SD, et al. Early versus delayed endocrine treatment of T2–T3 pN1–3 M0 prostate cancer without local treatment of the primary tumour: final results of EORTC protocol 30846 after 13 years of follow-up. Eur Urol. 2009;55(1):14–22. <a href="https://doi.org/10.1016/j.eururo.2008.09.008">doi:10.1016/j.eururo.2008.09.008</a></li>
+    <li>Albertsen PC, Fryback DG, Storer BE, et al. Long-term survival among men with conservatively treated localized prostate cancer. JAMA. 1995;274(8):626–631. <a href="https://pubmed.ncbi.nlm.nih.gov/7637143/">PMID 7637143</a></li>
+    <li>Albertsen PC, Hanley JA, Fine J. 20-year outcomes following conservative management of clinically localized prostate cancer. JAMA. 2005;293(17):2095–2101. <a href="https://doi.org/10.1001/jama.293.17.2095">doi:10.1001/jama.293.17.2095</a></li>
+    <li>Ventimiglia E, Gedeborg R, Styrke J, et al. Natural history of nonmetastatic prostate cancer managed with watchful waiting. JAMA Netw Open. 2024;7(6):e2414599. <a href="https://doi.org/10.1001/jamanetworkopen.2024.14599">doi:10.1001/jamanetworkopen.2024.14599</a></li>
   </ol></details>
-  <p class="hint" style="margin-top:20px">Công cụ dành cho bác sĩ, không có chứng nhận thiết bị y tế và không phải bản chính thức của PREDICT Prostate. Số liệu cập nhật ngày 28/12/2026.</p>
+  <p class="hint" style="margin-top:20px">Công cụ dành cho bác sĩ, không có chứng nhận thiết bị y tế và không phải bản chính thức của PREDICT Prostate. Số liệu cập nhật ngày 02/01/2027.</p>
 </section>
 
 <script id="engine">
@@ -486,9 +516,10 @@ var LE = (() => {
 
   // Di căn xa (M1). Trung vị sống còn toàn bộ, tháng. Mức sàn (floor): nhóm này chưa có trung vị công bố, số thật có thể dài hơn
   // HS[thể tích cao?][di căn sau?][ADT, +docetaxel, +ARPI, ba thuốc] = [tháng, mức sàn?]. Nguồn 13, 14, 18, 33
+  // Thể tích cao, di căn sau, ba thuốc: lấy số của PEACE-1 (di căn ngay lúc chẩn đoán) làm mức sàn vì nhóm di căn sau tiên lượng tốt hơn [13]
   const HS = [
     [[[54, 0], [54, 0], [79, 1], [79, 1]], [[96, 0], [96, 0], [96, 1], [96, 1]]],
-    [[[36, 0], [41.4, 0], [44.6, 0], [61.2, 0]], [[54, 0], [54, 1], [54, 1], [54, 1]]]];
+    [[[36, 0], [41.4, 0], [44.6, 0], [61.2, 0]], [[54, 0], [54, 1], [54, 1], [61.2, 1]]]];
   // PSA sau 6-7 tháng: ≤0,2; >0,2-4; >4 (SWOG 9346, nguồn 19). Khi ≤0,2 và thể tích thấp: 100 tháng (CHAARTED 10 năm, nguồn 27)
   const psaMed = o => [0, o.high ? 75 : 100, 44, 13][o.psa7];
   const CR = [35, 24, null, 17, 13.6, 11.3, 42.1]; // kháng cắt tinh hoàn, theo bước điều trị (nguồn 10, 20, 21, 23, 24, 34, 36); 6: ARPI phối hợp ở bước một
@@ -507,9 +538,38 @@ var LE = (() => {
     }
     return r;
   }
+  // ---- Không điều trị
+  // Chưa di căn xa: bảng sống (co giãn theo sức khỏe) nhân sống còn thuần theo ung thư
+  // H(t): nguy cơ tích lũy tử vong do ung thư sau t năm, tới năm 15; sau đó giữ nguyên nguy cơ hằng năm của năm thứ 15 (nguồn 48)
+  const pcBase = t => t ? Math.exp(-16.40532 + 1.653947 * Math.log(365 * t) + 1.89e-12 * (365 * t) ** 3) : 0; // nguy cơ nền của PREDICT (nguồn 3)
+  const hazard = rows => { const k = -Math.log(1 - rows[15].pcNet) / pcBase(15); return t => k * pcBase(t); };
+  // N1, hoãn ADT, không điều trị u nguyên phát: tử vong do ung thư tích lũy 55,6% sau 10 năm (EORTC 30846, nguồn 46)
+  const N1_H = t => -Math.log(1 - .556) / 10 * t;
+  function withCancer(x, health, H) {
+    const h15 = H(15), last = h15 - H(14), at = t => t >= 15 ? h15 + last * (t - 15) : H(t);
+    let l = 1, T = 0;
+    for (let a = x; a < 130; a++) {
+      const q = a < 100 ? qx(a) : 1 - Math.exp(-MX[100]);
+      for (const u of [.125, .375, .625, .875]) T += .25 * l * (a < 100 ? 1 - q * u : Math.exp(-MX[100] * u)) * Math.exp(-at(health * (a - x + u)));
+      l *= 1 - q;
+    }
+    return health * T;
+  }
+  // Di căn xa: khoảng của trung vị, tháng. Trước thời nội tiết, người bệnh M1 không điều trị còn sống 5 năm 6%, cắt tinh hoàn 20% (nguồn 39).
+  // Với nguy cơ không đổi: trung vị 60·ln2/ln(1/0,06) = 14,8 tháng, và tỷ số trung vị không điều trị/ADT = ln0,20/ln0,06 = 0,57
+  const UNTREATED = 60 * Math.LN2 / -Math.log(.06), RATIO = Math.log(.20) / Math.log(.06);
+  function m1none(o) {
+    const both = o.cr && (o.line === 4 || o.line === 5);   // đã dùng cả ARPI và docetaxel
+    let [lo, hi] = both ? [2.4, 9] : o.cr ? [9, 13] : [UNTREATED, HS[o.high][o.timing][0][0] * RATIO]; // nguồn 43, 41
+    if (o.ecog >= 2) [lo, hi] = both ? [2.4, 2.4] : [6.9, o.ecog === 2 ? lo : 6.9];                   // nguồn 40
+    // không dài hơn số khi điều trị (đã giới hạn theo tuổi), và không dài hơn N1 không điều trị ở cùng tuổi
+    const top = Math.min(m1(o).median, 12 * withCancer(o.age, o.health, N1_H));
+    return {lo: Math.min(lo, top), hi: Math.min(hi, top), capped: hi > top, both};
+  }
   // Màu khung kết quả theo số năm đã làm tròn đến 0,1: từ 10 xanh lá, 5 đến dưới 10 vàng, dưới 5 đỏ
-  const band = y => { const t = Math.round(y * 10); return t >= 100 ? 'xanh' : t >= 50 ? 'vang' : 'do'; };
-  return {lifeExpectancy, survival, quantile, charlson, pcci, predict, m1, psaMed, band, CCI, PCCI_LE};
+  const tenth = y => Math.round(y * 10 + 1e-9) / 10;     // 1e-9: 41,4/12 là 3,45 nhưng máy lưu 3,4499…
+  const band = y => { const t = tenth(y); return t >= 10 ? 'xanh' : t >= 5 ? 'vang' : 'do'; };
+  return {lifeExpectancy, survival, quantile, charlson, pcci, predict, m1, m1none, hazard, withCancer, N1_H, HS, RATIO, psaMed, tenth, band, CCI, PCCI_LE};
 })();
 </script>
 <script>
@@ -517,7 +577,8 @@ var LE = (() => {
 const $ = id => document.getElementById(id), form = $('form');
 const pick = n => +document.querySelector(`input[name=${n}]:checked`).value;
 const vn = (x, d = 1) => x.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
-const dec = v => /^\s*\d+([.,]\d+)?\s*$/.test(v) ? +v.replace(',', '.') : NaN; // bàn phím iPhone tiếng Việt chỉ có dấu phẩy
+const nghin = v => /^\s*[1-9]\d{0,2}\.\d{3}\s*$/.test(v); // “1.000” có thể là một nghìn hoặc 1,000: hỏi lại, không đoán
+const dec = v => !nghin(v) && /^\s*\d+([.,]\d+)?\s*$/.test(v) ? +v.replace(',', '.') : NaN; // bàn phím iPhone tiếng Việt chỉ có dấu phẩy
 const pct = x => vn(100 * x) + '%';
 $('cci').innerHTML = LE.CCI.map(([id, , w, name]) => `<label><input type="checkbox" id="cci-${id}" value="${id}"><span>${name} <b>${w} điểm</b></span></label>`).join('');
 let summary = '';
@@ -527,7 +588,7 @@ function read() {
   const met = pick('met');
   const e = {
     age: Number.isInteger(age) && age >= 35 && age <= 95 ? '' : 'Nhập tuổi là số nguyên từ 35 đến 95.',
-    psa: met || (psa >= 0 && psa <= 100) ? '' : 'Nhập PSA từ 0 đến 100. PREDICT không tính cho PSA trên 100 ng/mL.',
+    psa: met || (psa >= 0 && psa <= 100) ? '' : nghin($('psa').value) ? `“${$('psa').value.trim()}” có thể hiểu là hàng nghìn. Nếu là số thập phân, hãy dùng dấu phẩy: ${$('psa').value.trim().replace('.', ',')}.` : 'Nhập PSA từ 0 đến 100. PREDICT không tính cho PSA trên 100 ng/mL.',
     core: '',
     own: $('own').value === '' || ($('own').valueAsNumber >= 1 && $('own').valueAsNumber <= 240) ? '' : 'Nhập số tháng từ 1 đến 240.'};
   const hasT = $('taken').value !== '', hasP = $('positive').value !== '';
@@ -545,11 +606,12 @@ function track(w, text) { // nhãn nằm trong thanh khi thanh dài
 }
 
 // ---- Di căn xa
-const yr = m => (m / 12).toLocaleString('vi-VN', {maximumFractionDigits: 1});
-const mo = m => m < 24 ? `${Math.round(m)} tháng` : `${yr(m)} năm`;
-const span = (a, b) => b < 24 ? `${Math.round(a)} đến ${mo(b)}` : a >= 24 ? `${yr(a)} đến ${mo(b)}` : `${mo(a)} đến ${mo(b)}`;
+const yr = m => LE.tenth(m / 12).toLocaleString('vi-VN', {maximumFractionDigits: 1});
+const thang = m => Math.max(1, Math.round(m)); // không ghi “0 tháng”
+const mo = m => m < 24 ? `${thang(m)} tháng` : `${yr(m)} năm`;
+const span = (a, b) => b < 24 ? `${thang(a)} đến ${mo(b)}` : a >= 24 ? `${yr(a)} đến ${mo(b)}` : `${mo(a)} đến ${mo(b)}`;
 const talk = m => { // cách nói với người bệnh: làm tròn nửa năm, từ 8 năm làm tròn năm
-  if (m < 24) return `${Math.max(1, Math.round(m))} tháng`;
+  if (m < 24) return `${thang(m)} tháng`;
   const y = m >= 96 ? Math.round(m / 12) : Math.round(m / 6) / 2;
   return `${Math.floor(y)} năm${y % 1 ? ' rưỡi' : ''}`;
 };
@@ -557,14 +619,15 @@ const RIAZ = {a: ['Phân tích gộp 2026, thể tích cao, di căn ngay lúc ch
   c: ['Phân tích gộp 2026, thể tích thấp, di căn ngay lúc chẩn đoán', 'khoảng 4,5 năm', 13], d: ['Phân tích gộp 2026, thể tích thấp, di căn sau điều trị tại chỗ', 'khoảng 8 năm', 13]};
 const dana = m => ['Đoàn hệ Dana-Farber 1990–2013, cùng thể tích và thời điểm di căn, ADT', m, 15];
 const STAMP = ['STAMPEDE, ADT + abiraterone, thể tích thấp và cao', '79 tháng', 18];
+const PEACE = ['PEACE-1, ADT + docetaxel + abiraterone, thể tích cao, di căn ngay lúc chẩn đoán', '5,1 năm', 33];
 const HSRC = { // khóa: thể tích, thời điểm, điều trị; dòng đầu là số đang dùng
   100: [RIAZ.a, ['LATITUDE, nhóm chứng, nguy cơ cao', '36,5 tháng', 17], ['CHAARTED và GETUG-AFU15, ADT, thể tích cao', '34,4 và 35,1 tháng', 16], dana('43,2 tháng')],
   101: [['Bệnh viện K 2021–2025, ADT + docetaxel, 97,9% thể tích cao', '41,4 tháng', 14], ['CHAARTED, ADT + docetaxel, thể tích cao', '51,2 tháng', 16], ['GETUG-AFU15, ADT + docetaxel, thể tích cao', '39,8 tháng', 16]],
   102: [['Bệnh viện K 2021–2025, ADT + abiraterone, 85% thể tích cao', '44,6 tháng', 14], ['CAPItello-281, ADT + abiraterone, u mất PTEN, di căn ngay lúc chẩn đoán', '46,5 tháng', 30], ['LATITUDE, ADT + abiraterone, nguy cơ cao', '53,3 tháng', 17], ['ARCHES, ADT + enzalutamide, thể tích cao, chênh lệch so với ADT', '+36 tháng', 28]],
-  103: [['PEACE-1, ADT + docetaxel + abiraterone, thể tích cao', '5,1 năm', 33], ['PEACE-1, ADT + docetaxel, thể tích cao', '3,5 năm', 33], ['ARASENS, ADT + docetaxel + darolutamide, mọi thể tích', 'chưa đạt', 13]],
+  103: [PEACE, ['PEACE-1, ADT + docetaxel, thể tích cao, di căn ngay lúc chẩn đoán', '3,5 năm', 33], ['ARASENS, ADT + docetaxel + darolutamide, mọi thể tích', 'chưa đạt', 13]],
   110: [RIAZ.b, dana('55,2 tháng')], '000': [RIAZ.c, dana('51,6 tháng'), ['GETUG-AFU15, ADT, thể tích thấp', '83,4 tháng', 16]],
   '001': [RIAZ.c, ['CHAARTED, ADT + docetaxel, thể tích thấp', '63,5 tháng', 16]], '002': [STAMP, ['ENZAMET, ADT + enzalutamide, mọi thể tích', '7,9 năm', 29], RIAZ.c], '010': [RIAZ.d, dana('92,4 tháng')]};
-HSRC[111] = HSRC[112] = HSRC[113] = HSRC[110]; HSRC['003'] = HSRC['002']; HSRC['011'] = HSRC['012'] = HSRC['013'] = HSRC['010'];
+HSRC[111] = HSRC[112] = HSRC[110]; HSRC[113] = [PEACE, ...HSRC[110]]; HSRC['003'] = HSRC['002']; HSRC['011'] = HSRC['012'] = HSRC['013'] = HSRC['010'];
 const CSRC = [
   [['COU-AA-302, abiraterone', '34,7 tháng', 20], ['PREVAIL, enzalutamide', '35,3 tháng', 21], ['PROpel, nhóm chứng, abiraterone', '34,7 tháng', 36], ['TALAPRO-2, nhóm chứng, enzalutamide', '37,0 tháng', 35], ['PEACE-3, nhóm chứng, enzalutamide', '32,6 tháng', 37]],
   [['PSMAfore, ¹⁷⁷Lu-PSMA-617 hoặc đổi ARPI, PSMA dương tính', '24,5 và 23,1 tháng', 34]], null,
@@ -574,11 +637,40 @@ const CSRC = [
   [['PROpel, abiraterone + olaparib', '42,1 tháng', 36], ['TALAPRO-2, enzalutamide + talazoparib', '45,8 tháng', 35], ['PEACE-3, enzalutamide + radium-223', '38,2 tháng', 37]]];
 const docSrc = n => [[`Nhóm ${n < 2 ? '0–1 yếu tố' : n === 2 ? '2 yếu tố' : 'từ 3 yếu tố'} nguy cơ`, `${vn([25.7, 25.7, 18.7, 12.8][Math.min(n, 3)])} tháng`, 9], ['Trung bình các thử nghiệm docetaxel bước một', '19 tháng', 10]];
 
+const mau = (id, y) => $(id).className = 'khung' + (y == null ? '' : ' ' + LE.band(y));
+const doan = a => a.map(x => `<p class="hint" style="margin-top:12px">${x}</p>`).join('');
+const nguon = rows => rows.map(([n, m, k, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${n}\u00a0[${k}]${on ? `<small>${on}</small>` : ''}</th><td>${m}</td></tr>`).join('');
+function renderM1none(f, r, off) { // trả về dòng tóm tắt
+  const u = LE.m1none(f), {lo, hi, both} = u, weak = f.ecog >= 2, adt = LE.HS[f.high][f.timing][0][0], y = hi >= 24, one = (y ? yr : thang)(lo) === (y ? yr : thang)(hi);
+  const so = y ? (one ? yr(hi) : `${yr(lo)}–${yr(hi)}`) : one ? `${thang(hi)}` : `${thang(lo)}–${thang(hi)}`, dv = y ? 'năm' : 'tháng';
+  $('mu-sub').textContent = f.cr ? 'Ngừng thuốc điều trị ung thư, chỉ chăm sóc giảm nhẹ' : 'Không dùng ADT và các thuốc điều trị ung thư khác';
+  $('mu-med').textContent = so; $('mu-u').textContent = y ? `năm (${one ? thang(hi) : `${thang(lo)}–${thang(hi)}`} tháng)` : 'tháng'; mau('k-mu', hi / 12);
+  $('mu-verdict').textContent = off ? 'Với ECOG 3–4, thời gian sống thường ngắn hơn số này' : `Trung vị. Khi điều trị: ${mo(r.median)}${r.floor ? ' trở lên' : ''}`;
+  $('mu-say').hidden = off;
+  $('mu-say').textContent = `“Nếu không điều trị, khoảng một nửa số người bệnh giống bác sống được hơn ${one ? talk(hi) : y ? `${talk(lo)} đến ${talk(hi)}` : `${thang(lo)} đến ${talk(hi)}`}, nửa còn lại ngắn hơn. Dù bác chọn thế nào, tôi vẫn chữa đau và các triệu chứng khác cho bác. Bác có thể đổi ý bất cứ lúc nào.”`;
+  const D = 'Mức dưới', T = 'Mức trên', S = 'Số đang dùng', fin = ['Pirkanmaa, Phần Lan 2014–2022, M1 không điều trị, mọi ECOG', '6,9 tháng', 40], old = ['Nhóm chứng trước thời nội tiết, 231 người bệnh M1, 6% sống 5 năm', '≈ 15 tháng', 39],
+    kir = ['Tổng quan hệ thống 2011, mCRPC trước thời ARPI', '9–13 tháng', 41], cap = ['CAPRI, Hà Lan, sau hai thuốc kéo dài sống còn, chỉ chăm sóc giảm nhẹ', '2,4 tháng', 43];
+  $('mu-src').innerHTML = nguon(both ? (weak ? [[...cap, S]] : [[...cap, D], [...kir, 'Mức trên, lấy mốc 9 tháng']]).concat([['CAPRI, cùng giai đoạn, dùng tiếp thuốc thứ ba', '10,4 tháng', 43]])
+    : f.ecog === 3 ? [[...fin, S]]
+    : f.cr ? (weak ? [[...fin, D], [...kir, 'Mức trên, lấy mốc 9 tháng']] : [[...kir, S], ['Pakistan, tiến triển sau docetaxel dùng sớm, không điều trị tiếp', '9,9 tháng', 42], fin])
+    : weak ? [[...fin, D], [...old, T]] : [[...old, D], [`Trung vị của ADT đơn thuần ở nhóm đang chọn, ${adt} tháng, nhân ${vn(LE.RATIO, 2)}`, `≈ ${thang(adt * LE.RATIO)} tháng`, '13, 39', T], fin]);
+  const N = [];
+  if (!f.cr && f.ecog < 3) N.push(`Đây là số suy ra, vì chưa tìm thấy nghiên cứu hiện đại nào theo dõi người bệnh M1 hoàn toàn không dùng ADT. ${weak ? '' : 'Trước thời nội tiết, tỷ lệ sống 5 năm là 6% nếu không điều trị và 20% nếu cắt tinh hoàn [39]. '}Công cụ đổi tỷ lệ sống 5 năm ra trung vị với giả định nguy cơ tử vong không đổi theo thời gian.`);
+  if (weak && !both) N.push('Công cụ dùng số của Phần Lan khi ECOG từ 2, với giả định người không được điều trị trong thực tế thường yếu hơn. Nghiên cứu này không tách kết quả theo ECOG [40].');
+  if (f.cr && !both && f.ecog < 3) N.push('Mốc 9–13 tháng đo trước khi có ARPI. Trong một nghiên cứu của tổng quan này, 37% người bệnh được hóa trị, số còn lại chỉ dùng steroid và chăm sóc hỗ trợ [41].');
+  if (both) N.push('Trong CAPRI, nhóm chỉ chăm sóc giảm nhẹ có tiên lượng ban đầu xấu hơn nhóm được điều trị tiếp [43], nên chênh lệch giữa hai nhóm không hoàn toàn do thuốc.');
+  if (!f.cr) N.push('Hoãn ADT đến khi có triệu chứng khác với không điều trị. Trong thử nghiệm MRC (938 người bệnh tiến triển tại chỗ hoặc M1 chưa triệu chứng), nhóm hoãn ADT bị gãy xương bệnh lý, chèn ép tủy sống, tắc niệu quản và di căn ngoài xương nhiều gấp đôi [44]. Theo Cochrane, dùng ADT sớm giảm tử vong chung, HR 0,82 (KTC 95% 0,75–0,90) [45], nhưng phân tích này có rất ít người bệnh M1 [9].',
+    'Khi M1 có triệu chứng, EAU 2026 khuyến cáo mạnh dùng ADT ngay để giảm triệu chứng và phòng biến chứng [9].');
+  if (u.capped) N.push('Đã rút ngắn để không vượt số khi điều trị, tuổi thọ của nam Việt Nam cùng tuổi [4], hoặc kỳ vọng sống của người bệnh N1 không điều trị [46].');
+  $('mu-note').innerHTML = doan(N);
+  return `Nếu không điều trị: trung vị khoảng ${so} ${dv}${off ? ', ECOG 3–4 thường ngắn hơn' : ''}`;
+}
 const to = (id, y) => { const m = y == null ? '' : ' ' + LE.band(y); $(id).className = 'khung' + m; $('mini').className = 'mini' + m; };
 
 function renderM1(f) {
   const off = f.ecog === 3 && !f.own, r = LE.m1(f), key = `${f.high}${f.timing}${f.tx}`, N = [];
   for (const i of ['m-say-box', 'm-src-box']) $(i).hidden = off;
+  const none = renderM1none(f, r, off);
   const state = f.cr ? 'kháng cắt tinh hoàn (mCRPC)' : 'còn nhạy nội tiết (mHSPC)';
   $('m-sub').textContent = off ? 'ECOG 3–4' : f.own ? 'Trung vị do bác sĩ tự ước đoán' : 'Trung vị của nhóm có đặc điểm giống người bệnh';
   if (off) {
@@ -593,7 +685,7 @@ function renderM1(f) {
     $('m-med').textContent = y ? yr(r.median) : Math.round(r.median);
     $('m-u').textContent = y ? `năm${from} (${Math.round(r.median)} tháng)` : `tháng${from}`;
     $('m-verdict').textContent = `Thường gặp: ${span(r.lower, r.upper)}`; to('k-m1', r.median / 12);
-    $('mini-a').textContent = `Trung vị ${mo(r.median)}`; $('mini-b').textContent = span(r.lower, r.upper);
+    $('mini-a').textContent = `Trung vị ${mo(r.median)}${from}`; $('mini-b').textContent = span(r.lower, r.upper);
     const X = r.best, x = v => 100 * v / X;
     const lx = Math.min(Math.max(x(r.median), 14), 86);
     $('m-scen').innerHTML = `<div class="strip" role="img" aria-label="Trung vị ${mo(r.median)}, khoảng thường gặp ${span(r.lower, r.upper)}"><i style="left:${x(r.worst)}%;width:${x(r.best) - x(r.worst)}%"></i><i class="mid" style="left:${x(r.lower)}%;width:${x(r.upper) - x(r.lower)}%"></i><u style="left:${x(r.median)}%"></u><b style="left:${lx}%">Trung vị</b></div>
@@ -614,7 +706,8 @@ function renderM1(f) {
     if (f.own) rows = [['Bác sĩ tự ước đoán', `${vn(f.own, 0)} tháng`, 0], ...rows];
     $('m-src').innerHTML = rows.map(([n, m, k], i) => `<tr${i ? '' : ' class="on"'}><th scope="row">${n.replace(/>/g, '&gt;').replace(/</g, '&lt;')}${k ? `\u00a0[${k}]` : ''}${i ? '' : '<small>Số đang dùng để tính</small>'}</th><td>${m}</td></tr>`).join('');
 
-    if (r.floor) N.push(f.high ? 'Chưa có trung vị công bố cho điều trị phối hợp ở nhóm này. Công cụ dùng số của ADT đơn thuần làm mức thấp nhất, nên thời gian sống thật có thể dài hơn.'
+    if (r.floor) N.push(key === '113' ? 'Chưa có trung vị công bố cho ba thuốc khi di căn xuất hiện sau điều trị tại chỗ. Công cụ dùng số của PEACE-1, ở người di căn ngay lúc chẩn đoán, làm mức thấp nhất vì nhóm di căn sau có tiên lượng tốt hơn [13, 33].'
+      : f.high ? 'Chưa có trung vị công bố cho điều trị phối hợp ở nhóm này. Công cụ dùng số của ADT đơn thuần làm mức thấp nhất, nên thời gian sống thật có thể dài hơn.'
       : f.timing ? `Chưa có trung vị công bố cho điều trị phối hợp ở nhóm này. Công cụ dùng số của ADT đơn thuần làm mức thấp nhất. Thêm ARPI giảm tử vong so với ADT, HR 0,43 (KTC 95% 0,29–0,64) [13].`
       : 'Chưa có trung vị công bố riêng cho thể tích thấp khi dùng ARPI. Công cụ dùng số chung của STAMPEDE (mọi thể tích) làm mức thấp nhất, nên thời gian sống thật có thể dài hơn.');
     if (!f.cr && !f.own) {
@@ -628,7 +721,9 @@ function renderM1(f) {
         N.push('Nên ước đoán lại khi có PSA sau 6–7 tháng. Trong SWOG 9346, trung vị là 75 tháng nếu PSA ≤ 0,2; 44 tháng nếu > 0,2 đến 4; 13 tháng nếu > 4 ng/mL [19]. Trong CHAARTED, đạt PSA dưới 0,2 lúc 6 tháng có HR tử vong 0,41 (KTC 95% 0,32–0,53) [27]. Ở Bệnh viện K, PSA > 0,2 lúc 6 tháng có HR tử vong 2,66 (KTC 95% 1,09–6,47) [14].'.replace(/>/g, '&gt;'));
       }
       if (f.tx > 1 && f.age >= 75) N.push('Từ 75 tuổi, abiraterone gần như không kéo dài sống còn chung: tỷ lệ sống 5 năm chỉ tăng khoảng 1 điểm phần trăm, trong khi tỷ lệ tử vong tích lũy không do ung thư sau 5 năm tăng 12% (phân tích gộp STOPCAP) [31]. Trung vị ở trên có thể quá lạc quan. Với thuốc ức chế thụ thể androgen, số liệu theo tuổi còn ít.');
-      if (f.tx === 0) N.push('EAU 2026 khuyến cáo mạnh không dùng ADT đơn thuần khi di căn ngay lúc chẩn đoán, nếu không có chống chỉ định phối hợp và kỳ vọng sống từ 1 năm [9].');
+      if (f.tx === 0) N.push(f.timing ? 'EAU 2026 khuyến cáo mạnh phối hợp ADT với abiraterone, apalutamide, enzalutamide hoặc rezvilutamide cho người bệnh M1 đủ sức dùng [9].'
+        : 'EAU 2026 khuyến cáo mạnh không dùng ADT đơn thuần khi di căn ngay lúc chẩn đoán, nếu không có chống chỉ định phối hợp và kỳ vọng sống từ 1 năm [9].');
+      if (f.tx === 1) N.push('EAU 2026 chỉ khuyến cáo docetaxel khi dùng cùng ADT và abiraterone hoặc darolutamide, cho người bệnh đủ sức dùng docetaxel (khuyến cáo mạnh) [9].');
       if (f.tx === 1 && !f.high) N.push('Ở thể tích thấp, thêm docetaxel chưa cho thấy kéo dài sống còn: HR gộp 1,03 (KTC 95% 0,77–1,38) [16]. Công cụ dùng số của ADT đơn thuần.');
       if (f.tx === 3 && !f.high && !f.timing) N.push('Ở thể tích thấp di căn ngay lúc chẩn đoán, ba thuốc chưa khác ADT + ARPI: HR 1,08 (KTC 95% 0,65–1,79) [13].');
     }
@@ -637,9 +732,9 @@ function renderM1(f) {
       if (f.line === 2) N.push('Vị trí di căn cũng ảnh hưởng tiên lượng. Trong 8.820 người bệnh dùng docetaxel, trung vị là 31,6 tháng nếu chỉ di căn hạch; 21,3 tháng nếu di căn xương, không di căn tạng; 19,4 tháng nếu di căn phổi; 13,5 tháng nếu di căn gan [22].');
       if (f.line === 6) N.push('PROpel: thêm olaparib có HR tử vong 0,81 (KTC 95% 0,67–1,00), chưa đạt ý nghĩa thống kê (p = 0,054) [36].');
       if (f.line === 4) N.push('Ngoài thử nghiệm, trung vị ngắn hơn: 10,4 tháng (KTC 95% 9,3–11,4) ở 517 người bệnh Hoa Kỳ [38]. Người bệnh đã qua nhiều bước điều trị nên nghiêng về nửa dưới của khoảng thường gặp.');
-      if (f.line === 5) N.push('Nhóm chứng của VISION vẫn được điều trị chuẩn không hóa trị [24]. Người bệnh chỉ chăm sóc giảm nhẹ có thể sống ngắn hơn.');
+      if (f.line === 5) N.push('Nhóm chứng của VISION vẫn được điều trị chuẩn không hóa trị [24]. Người bệnh chỉ chăm sóc giảm nhẹ có thể sống ngắn hơn, xem mục “Nếu không điều trị”.');
     }
-    if (f.ecog === 2) N.push('Bệnh viện K chỉ có 3,1% người bệnh ECOG 2 [14]. Với ECOG 2, nên nghiêng về nửa dưới của khoảng thường gặp.');
+    if (f.ecog === 2) N.push((f.cr ? '' : 'Bệnh viện K chỉ có 3,1% người bệnh ECOG 2 [14]. ') + 'Với ECOG 2, nên nghiêng về nửa dưới của khoảng thường gặp.');
     if (f.ecog === 3) N.push('ECOG 3–4: kết quả hoàn toàn dựa vào trung vị do bác sĩ nhập, không có số liệu thử nghiệm để đối chiếu.');
     if (r.capped) N.push('Mốc dài đã được rút ngắn để không vượt nam Việt Nam cùng tuổi, cùng nhóm sức khỏe [4]. Đây là giới hạn trên, thời gian sống thật thường ngắn hơn.');
   }
@@ -649,6 +744,7 @@ function renderM1(f) {
   summary = ['Ước đoán thời gian sống, ung thư tuyến tiền liệt di căn xa (M1)', `Tuổi ${f.age}; ECOG ${['0–1', '', '2', '3–4'][f.ecog]}; ${state}`, L[0].toUpperCase() + L.slice(1),
     ...(off ? ['Không ước đoán từ số liệu thử nghiệm vì ECOG 3–4'] : [`Trung vị ${mo(r.median)}${r.floor ? ' trở lên' : ''}${f.own ? ' (bác sĩ tự ước đoán)' : ''}`,
       `Trong 100 người giống như vậy: khoảng 10 người sống không quá ${mo(r.worst)}; khoảng 50 người sống ${span(r.lower, r.upper)}; khoảng 10 người sống từ ${mo(r.best)} trở lên`]),
+    none,
     'Ước đoán cho một nhóm, không phải cho riêng người bệnh này.'].join('\n');
 }
 
@@ -664,7 +760,8 @@ function render() {
   $('copy').disabled = !!bad;
   if (bad) {
     $('le').textContent = '–'; $('le-u').textContent = 'năm'; $('verdict').textContent = 'Cần tuổi hợp lệ'; to('k-loc');
-    for (const i of ['ages', 's10', 'pcci-sub', 'pcci-t', 'pcci-note', 'pred', 'cmp', 'cmp-note', 'notes', 'com-note']) $(i).textContent = '';
+    for (const i of ['ages', 's10', 'pcci-sub', 'pcci-t', 'pcci-note', 'pred', 'cmp', 'cmp-note', 'notes', 'com-note', 'u-sub', 'u-t', 'u-note']) $(i).textContent = '';
+    $('u-le').textContent = '–'; $('u-u').textContent = 'năm'; $('u-verdict').textContent = 'Cần tuổi hợp lệ'; $('u-tb').hidden = true; mau('k-u');
     $('pred-off').hidden = true; $('mini-a').textContent = 'Cần tuổi hợp lệ'; $('mini-b').textContent = ''; summary = ''; return;
   }
   if (m1) return renderM1(f);
@@ -707,6 +804,23 @@ function render() {
       <p class="hint" style="margin-top:12px">Điều trị triệt căn (phẫu thuật hoặc xạ trị) tăng tỷ lệ còn sống sau ${f.yr} năm thêm ${vn(gain)} điểm phần trăm so với bảo tồn (theo dõi tích cực hoặc theo dõi chờ đợi).</p>`;
   } else $('pred').innerHTML = f.met ? '' : '<p style="margin-top:14px">Sửa PSA hoặc số mẫu sinh thiết để tính phần này.</p>';
 
+  // Nếu không điều trị
+  const H = f.met ? LE.N1_H : can ? LE.hazard(C) : null, nam = y => `${vn(y)} năm`, un = H && LE.withCancer(f.age, f.health, H), lost = H && LE.tenth(le) - LE.tenth(un);
+  $('u-sub').textContent = f.met ? 'Không điều trị u nguyên phát, hoãn ADT' : 'Chỉ theo dõi, không phẫu thuật hoặc xạ trị triệt căn';
+  $('u-le').textContent = H ? vn(un) : '–'; $('u-u').textContent = H ? `năm, tới khoảng ${Math.round(f.age + un)} tuổi` : 'năm'; $('u-tb').hidden = !H;
+  $('u-verdict').textContent = !H ? 'Sửa PSA hoặc số mẫu sinh thiết để tính phần này' : lost < .05 ? 'Gần như bằng người không mắc ung thư' : `Ngắn hơn ${vn(lost)} năm so với người không mắc ung thư`;
+  mau('k-u', H ? un : null);
+  $('u-t').innerHTML = !H ? '' : [['Không mắc ung thư tuyến tiền liệt', le], ...(can ? [['Điều trị triệt căn', LE.withCancer(f.age, f.health, LE.hazard(R))]] : []), ['Không điều trị', un]].map(([n, y]) => `<tr><th scope="row">${n}</th><td>${nam(y)}</td></tr>`).join('');
+  const U = [];
+  if (f.met) U.push('Trong EORTC 30846 (234 người bệnh pN1–3 M0, không điều trị u nguyên phát), nhóm hoãn ADT có trung vị sống 6,1 năm (KTC 95% 5,7–7,3) và 55,6% tử vong do ung thư sau 10 năm. Nhóm dùng ADT ngay có trung vị 7,6 năm (KTC 95% 6,3–8,3) [46]. Công cụ ghép nguy cơ tử vong do ung thư của nhóm hoãn ADT với bảng sống Việt Nam [4].',
+    'Nhóm hoãn ADT vẫn được dùng thuốc khi bệnh tiến triển. Người bệnh từ chối cả điều trị về sau có thể sống ngắn hơn.');
+  else if (H) {
+    U.push('Công cụ ghép nguy cơ tử vong do ung thư ở nhóm bảo tồn của PREDICT [1] với bảng sống Việt Nam [4]. Nhóm này được theo dõi và có thể được điều trị khi bệnh tiến triển. Người bệnh từ chối cả điều trị về sau có thể sống ngắn hơn.',
+      `Để đối chiếu với thời trước PSA: ở Connecticut, nam 65–75 tuổi chẩn đoán năm 1971–1976, chỉ theo dõi hoặc dùng nội tiết, mất tối đa ${f.gg < 4 ? '4–5 năm với Gleason 5–7' : '6–8 năm với Gleason 8–10'} [47].`);
+    if (!ok) U.push('Trong 5.234 nam Thụy Điển có kỳ vọng sống dưới 10 năm và chọn theo dõi chờ đợi (tuổi trung vị 81), sau 10 năm có 4,1% nhóm nguy cơ thấp và 10,8% nhóm nguy cơ cao chuyển sang kháng cắt tinh hoàn [49].');
+  }
+  $('u-note').innerHTML = doan(U);
+
   // 3. Đối chiếu nguyên nhân khác
   const vnDeath = 1 - s10, rows = [['Nam Việt Nam cùng tuổi, tử vong mọi nguyên nhân [4]', vnDeath]];
   if (can) rows.unshift(['PREDICT (dữ liệu Anh), không tính tử vong do ung thư [1]', C[10].otherNet]);
@@ -716,7 +830,7 @@ function render() {
 
   // 4. Diễn giải
   const N = [];
-  if (f.met) N.push('Di căn hạch vùng: kỳ vọng sống ở trên chưa tính tử vong do ung thư, và PREDICT không áp dụng cho nhóm này. Chỉ dùng con số trên để ước tính tử vong do nguyên nhân khác.');
+  if (f.met) N.push('Di căn hạch vùng: kỳ vọng sống ở khung đầu chưa tính tử vong do ung thư, và PREDICT không áp dụng cho nhóm này. Số đã tính tử vong do ung thư nằm ở mục “Nếu không điều trị”.');
   else if (ok) N.push('Kỳ vọng sống trên 10 năm: EAU 2026 khuyến cáo mạnh theo dõi tích cực cho bệnh nguy cơ thấp, và phẫu thuật cắt tuyến tiền liệt triệt căn cho bệnh nguy cơ trung bình [9].');
   else N.push('Kỳ vọng sống dưới 10 năm: EAU 2026 khuyến cáo mạnh theo dõi chờ đợi (watchful waiting) cho người bệnh không triệu chứng, ở cả ba nhóm nguy cơ của bệnh khu trú [9].');
   if (can && LE.band(le) === 'vang' && (f.gg >= 4 || f.t >= 3 || f.psa > 20)) N.push('Bệnh nguy cơ cao: NCCN chỉ khuyến cáo theo dõi không điều trị khi kỳ vọng sống dưới 5 năm, còn mốc 10 năm dành cho nguy cơ thấp và trung bình [6]. EAU dùng mốc 10 năm cho cả ba nhóm [9].');
@@ -733,6 +847,7 @@ function render() {
     `Tuổi ${f.age}; sức khỏe chung ${hs}; PCCI ${P.total} điểm; Charlson ${f.cci} điểm; nhập viện trong 2 năm: ${f.adm ? 'có' : 'không'}`,
     f.met ? 'Di căn hạch vùng (N1)' : can ? `PSA ${vn(f.psa)} ng/mL; cT${f.t}; grade group ${f.gg}; BRCA ${f.brca ? 'dương tính' : 'âm tính hoặc chưa xét nghiệm'}${f.taken ? `; ${f.positive}/${f.taken} mẫu dương tính` : ''}` : '',
     `Kỳ vọng sống (bảng sống nam Việt Nam 2026, hiệu chỉnh theo sức khỏe): ${vn(le)} năm, ${ok ? 'đạt' : 'dưới'} ngưỡng 10 năm`,
+    H ? `Nếu không điều trị${f.met ? ' (không điều trị u nguyên phát, hoãn ADT)' : ''}: ${nam(un)}${can ? `; nếu điều trị triệt căn: ${nam(LE.withCancer(f.age, f.health, LE.hazard(R)))}` : ''}` : '',
     ...(long ? [] : [`Đối chiếu PCCI (dữ liệu Hoa Kỳ): trung vị ${yrs(top.med)} năm, tứ phân vị ${iqr(top)} năm`]),
     ...(can ? [['Bảo tồn', C], ['Triệt căn', R]].map(([n, o]) => `PREDICT Prostate sau 10 năm, ${n.toLowerCase()}: còn sống ${pct(o[10].alive)}; tử vong do ung thư tuyến tiền liệt ${pct(o[10].pc)}; tử vong do nguyên nhân khác ${pct(o[10].other)}`) : []),
     'Ước tính theo mô hình, chưa thấy nghiên cứu kiểm định tại Việt Nam.'].filter(Boolean).join('\n');

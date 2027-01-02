@@ -1,6 +1,6 @@
 // Tạo bởi dong-bo.mjs, không sửa tay.
 // Có mạng: lấy bản mới để sửa đổi về số liệu đến máy ngay. Mất mạng hoặc quá 2,5 giây: mở bản đã lưu.
-const BAN = 'ky-vong-song-caf48c5bfbd3', TEP = ["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const BAN = 'ky-vong-song-c9c2aae91c33', TEP = ["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install', e => e.waitUntil(caches.open(BAN).then(c => c.addAll(TEP.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 // Chỉ xóa bản cũ của chính ứng dụng này: các ứng dụng khác có thể ở cùng tên miền.
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ky-vong-song-') && k !== BAN).map(k => caches.delete(k)))).then(() => self.clients.claim())));
